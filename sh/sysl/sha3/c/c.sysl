@@ -41,14 +41,14 @@ opaque struct Ctx
 // fail, which is why the module above ignores what they return.
 extern "sha3_init" init(c: *Ctx, mdlen: int) -> int
 
-extern "sha3_update" update(c: *Ctx, data: *u8, len: usize) -> int
+extern "sha3_update" update(c: *Ctx, data: *const u8, len: usize) -> int
 
 // `md` is written `mdlen` bytes, the length given at `init`.
 extern "sha3_final" finish(md: *u8, c: *Ctx) -> int
 
 // Init, update and final in one call, with the state on C's own stack. The module above uses this for
 // the fixed-length one-shots, which is why they need no storage from their caller.
-extern "sha3" oneshot(data: *u8, len: usize, md: *u8, mdlen: int) -> *u8
+extern "sha3" oneshot(data: *const u8, len: usize, md: *u8, mdlen: int) -> *u8
 
 // ## The extendable-output half
 //

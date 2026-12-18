@@ -7,19 +7,19 @@
 // This is the block a *consumer* writes to reach this package:
 //
 //     dependencies {
-//       sha3 { git = "github.com/sysl-lang/sha3", version = "0.1.1" }
+//       sha3 { git = "github.com/sysl-lang/sha3", version = "0.1.2" }
 //     }
 //
 // The coordinate is identity rather than a URL, so it carries no `https://`, and the version is the
-// tag `v0.1.1` on this repository.
+// tag `v0.1.2` on this repository.
 
 package {
   name    = "sha3"
-  version = "0.1.1"
+  version = "0.1.2"
 
   // The compiler this was built and verified against. The raw-form import (`sysl.raw.ptr_cast`)
   // does not exist on 0.5.x.
-  sysl = "0.6.0"
+  sysl = "0.21.0"
 }
 
 // **There is deliberately no `requires` block, and in this package the claim is unusually strong.**
